@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Direct Booking Pages for Homestays and Small Hotels in Assam</title>
+  <meta name="description" content="Direct booking pages for homestays and small hotels in Assam. Guests message the owner on WhatsApp, with no booking site commission.">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF8F4;
+      --surface: #F2EEE6;
+      --ink: #1F1D1A;
+      --muted: #5A544C;
+      --line: #E0D9CE;
+      --accent: #2D5A3D;
+      --accent-dark: #21442D;
+      --accent-soft: #EBF1ED;
+      --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --wrap: 720px;
+      --pad: 20px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--accent);
+      color: #FFFFFF;
+      padding: 12px 16px;
+      z-index: 100;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      left: 16px;
+      top: 16px;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: var(--wrap);
+      margin: 0 auto;
+      padding-left: var(--pad);
+      padding-right: var(--pad);
+    }
+
+    /* Typography */
+    h1, h2, h3 {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      color: var(--ink);
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 48px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .kicker {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 6vw, 3.1rem);
+      line-height: 1.12;
+      margin-bottom: 20px;
+      max-width: 18ch;
+    }
+
+    .hero-copy {
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--muted);
+      max-width: 54ch;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 24px;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 4px;
+      transition: background-color 0.18s ease, transform 0.12s ease, border-color 0.18s ease;
+      cursor: pointer;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      border: 1px solid var(--accent);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-dark);
+      border-color: var(--accent-dark);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface);
+      border-color: var(--ink);
+    }
+
+    .hero-fact {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid va
+r(--line);
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .hero-fact strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Sections */
+    section {
+      padding: 48px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: clamp(1.55rem, 4.5vw, 2.1rem);
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .section-intro {
+      color: var(--muted);
+      max-width: 56ch;
+      margin-bottom: 24px;
+    }
+
+    /* What you get list */
+    .included-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .included-list li {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 12px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: start;
+    }
+
+    .included-num {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      color: var(--accent);
+      font-weight: 600;
+      padding-top: 2px;
+    }
+
+    .included-text strong {
+      display: block;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .included-text span {
+      display: block;
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Demo examples */
+    .demo-note {
+      background-color: var(--surface);
+      border-left: 3px solid var(--accent);
+      padding: 12px 16px;
+      font-size: 14px;
+      color: var(--ink);
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    .demo-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .demo-item {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .demo-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 60px;
+      padding: 14px 4px;
+      text-decoration: none;
+      transition: background-color 0.16s ease, transform 0.16s ease, padding-left 0.16s ease;
+    }
+
+    .demo-link:hover,
+    .demo-link:focus-visible {
+      background-color: var(--accent-soft);
+      padding-left: 12px;
+      padding-right: 12px;
+      margin-left: -8px;
+      margin-right: -8px;
+      border-radius: 4px;
+      outline: none;
+    }
+
+    .demo-link:focus-visible {
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+
+    .demo-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .demo-name {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .demo-place {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .demo-arrow {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Steps */
+    .steps-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 20px;
+    }
+
+    .step {
+      padding: 20px;
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+    }
+
+    .step-num {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .step h3 {
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+
+    .step p {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Contact */
+    .contact-box {
+      background-color: var(--accent-soft);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 28px 22px;
+    }
+
+    .contact-box h2 {
+      margin-bottom: 12px;
+    }
+
+    .contact-box p {
+      color: var(--m
+uted);
+      margin-bottom: 22px;
+      max-width: 52ch;
+    }
+
+    .email-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 24px;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      border-radius: 4px;
+      word-break: break-all;
+      transition: background-color 0.18s ease, transform 0.12s ease;
+    }
+
+    .email-link:hover {
+      background-color: var(--accent-dark);
+    }
+
+    .email-link:active {
+      transform: translateY(1px);
+    }
+
+    .email-note {
+      margin-top: 14px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      padding: 28px 0 40px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Tablet & Desktop */
+    @media (min-width: 600px) {
+      :root {
+        --pad: 32px;
+      }
+
+      .hero {
+        padding: 88px 0 64px;
+      }
+
+      .hero-actions {
+        flex-direction: row;
+        align-items: center;
+      }
+
+      section {
+        padding: 64px 0;
+      }
+
+      .steps-list {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .contact-box {
+        padding: 40px 36px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <main id="main">
+    <header class="hero">
+      <div class="wrap">
+        <p class="kicker">For homestays and small hotels in Assam</p>
+        <h1>Guests book direct. Booking sites stop taking their cut.</h1>
+        <p class="hero-copy">
+          Most homestays and small hotels in Assam get their bookings through Airbnb, Booking.com and similar sites, and lose 15 to 20 per cent of every booking to commission. I build a simple direct booking page for your property so guests message you straight on WhatsApp.
+        </p>
+        <div class="hero-actions">
+          <a href="#examples" class="btn btn-primary">See the 8 demo pages</a>
+          <a href="#contact" class="btn btn-secondary">Write an email</a>
+        </div>
+        <p class="hero-fact">
+          <strong>Your own domain.</strong> Bookings arrive straight on your phone. Live in days.
+        </p>
+      </div>
+    </header>
+
+    <section id="what-you-get">
+      <div class="wrap">
+        <p class="section-label">What you get</p>
+        <h2>One clean page that belongs to your property.</h2>
+        <p class="section-intro">
+          No complicated dashboards, no agency jargon, and nothing extra to learn. When a guest opens your link on their phone, they see everything they need to book with you.
+        </p>
+        <ul class="included-list">
+          <li>
+            <span class="included-num">01</span>
+            <div class="included-text">
+              <strong>Your own page on your own domain</strong>
+              <span>A single, fast page that opens cleanly on any phone and belongs to you, not a booking platform.</span>
+            </div>
+          </li>
+          <li>
+            <span class="included-num">02</span>
+            <div class="included-text">
+              <strong>Your own photos</strong>
+              <span>The real pictures of your rooms, lawn, verandah and surroundings, arranged clearly.</span>
+            </div>
+          </li>
+          <li>
+            <span class="included-num">03</span>
+            <div class="included-text">
+              <strong>Your rooms and rates</strong>
+              <span>Every room type listed plainly with your own tariff, so guests know what they are paying before they message.</span>
+            </div>
+          </li>
+          <li>
+            <span class="included-num">04</span>
+            <div class="included-text">
+              <strong>Your real guest reviews</strong>
+              <span>Reviews from guests who have actually stayed with you, displayed where new visitors can read them.</span>
+            </div>
+          </li>
+          <li>
+            <span class="includ
+ed-num">05</span>
+            <div class="included-text">
+              <strong>A WhatsApp button straight to you</strong>
+              <span>One tap opens a chat with your own phone number. You confirm the dates and keep the whole booking.</span>
+            </div>
+          </li>
+          <li>
+            <span class="included-num">06</span>
+            <div class="included-text">
+              <strong>Live in days</strong>
+              <span>Once you send your photos and room details, the page is put together and published within days.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="examples">
+      <div class="wrap">
+        <p class="section-label">Examples</p>
+        <h2>Eight demo pages you can open on your phone.</h2>
+        <p class="demo-note">
+          These are demo pages made for these properties as examples, not their live sites.
+        </p>
+        <ul class="demo-list">
+          <li class="demo-item">
+            <a class="demo-link" href="https://homestay-previews.pages.dev/preeti-homestay/" target="_blank" rel="noopener">
+              <span class="demo-info">
+                <span class="demo-name">Preeti's Homestay</span>
+                <span class="demo-place">Tezpur</span>
+              </span>
+              <span class="demo-arrow">Open &rarr;</span>
+            </a>
+          </li>
+          <li class="demo-item">
+            <a class="demo-link" href="https://homestay-previews.pages.dev/whimsical-woods/" target="_blank" rel="noopener">
+              <span class="demo-info">
+                <span class="demo-name">Whimsical Woods Home Stay</span>
+                <span class="demo-place">Tezpur</span>
+              </span>
+              <span class="demo-arrow">Open &rarr;</span>
+            </a>
+          </li>
+          <li class="demo-item">
+            <a class="demo-link" href="https://homestay-previews.pages.dev/the-green-nook/" target="_blank" rel="noopener">
+              <span class="demo-info">
+                <span class="demo-name">The Green Nook</span>
+                <span class="demo-place">Tezpur</span>
+              </span>
+              <span class="demo-arrow">Open &rarr;</span>
+            </a>
+          </li>
+          <li class="demo-item">
+            <a class="demo-link" href="https://homestay-previews.pages.dev/hotel-prayag-emerald/" target="_blank" rel="noopener">
+              <span class="demo-info">
+                <span class="demo-name">Hotel Prayag Emerald</span>
+                <span class="demo-place">Kohora</span>
+              </span>
+              <span class="demo-arrow">Open &rarr;</span>
+            </a>
+          </li>
+          <li class="demo-item">
+            <a class="demo-link" href="https://homestay-previews.pages.dev/manorama-lodge/" target="_blank" rel="noopener">
+              <span class="demo-info">
+                <span class="demo-name">Manorama Lodge</span>
+                <span class="demo-place">Bokakhat</span>
+              </span>
+              <span class="demo-arrow">Open &rarr;</span>
+            </a>
+          </li>
+          <li class="demo-item">
+            <a class="demo-link" href="https://homestay-previews.pages.dev/tg-resort/" target="_blank" rel="noopener">
+              <span class="demo-info">
+                <span class="demo-name">T G Resort</span>
+                <span class="demo-place">Kohora</span>
+              </span>
+              <span class="demo-arrow">Open &rarr;</span>
+            </a>
+          </li>
+          <li class="demo-item">
+            <a class="demo-link" href="https://homestay-previews.pages.dev/namdang-house/" target="_blank" rel="noopener">
+              <span class="demo-info">
+                <span class="demo-name">Namdang House</span>
+                <span class="demo-place">Kohora</span>
+              </span>
+              <span class="demo-arrow">Open &rarr;</span>
+            </a>
+          </li>
+          <li class="demo-item">
+      
+      <a class="demo-link" href="https://homestay-previews.pages.dev/drongo-guest-house/" target="_blank" rel="noopener">
+              <span class="demo-info">
+                <span class="demo-name">Drongo Guest House</span>
+                <span class="demo-place">Kohora</span>
+              </span>
+              <span class="demo-arrow">Open &rarr;</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="how-it-works">
+      <div class="wrap">
+        <p class="section-label">How it works</p>
+        <h2>Four plain steps from start to live.</h2>
+        <ol class="steps-list">
+          <li class="step">
+            <div class="step-num">Step 1</div>
+            <h3>Send your details</h3>
+            <p>Email your property name, your photos, room types, rates, and the WhatsApp number where you take bookings.</p>
+          </li>
+          <li class="step">
+            <div class="step-num">Step 2</div>
+            <h3>I build the page</h3>
+            <p>I put your page together so it reads well on a phone, with your rooms, rates, real guest reviews, and a direct WhatsApp button.</p>
+          </li>
+          <li class="step">
+            <div class="step-num">Step 3</div>
+            <h3>You check it</h3>
+            <p>You open the draft link on your own phone. If any photo, rate or wording needs changing, I fix it.</p>
+          </li>
+          <li class="step">
+            <div class="step-num">Step 4</div>
+            <h3>It goes live on your domain</h3>
+            <p>The page is published on your own domain within days. Share the link on WhatsApp, Google Maps and your social pages.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact-box">
+          <p class="section-label">Start a conversation</p>
+          <h2>Write to me about your property.</h2>
+          <p>
+            Send an email with your property name and location. If you want, I can show you how your own page would look.
+          </p>
+          <a class="email-link" href="mailto:motivationhustlers4@gmail.com">motivationhustlers4@gmail.com</a>
+          <p class="email-note">Email is the only way to reach me. I reply myself.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Direct booking pages for homestays and small hotels in Assam.
+    </div>
+  </footer>
+</body>
+</html>
